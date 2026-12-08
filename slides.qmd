@@ -1,0 +1,125 @@
+---
+title: "![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}"
+format: revealjs
+metadata-files:
+  - template/slides.yml
+filters:
+  - bergam0t/value-box
+---
+
+##
+
+<audio
+  controls
+  data-autoplay
+  preload="auto"
+  src="https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3">
+</audio>
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+<div style="margin-top: -1em; margin-bottom: -1em;">
+![](images/TODO:image.jpg){height=350px}
+</div>
+
+::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 1px 0px;"}
+
+**Module TODO "TODO"**
+
+Session TODO: TODO
+
+[Sammi Rosser - Presenter]{style="color: #7ac943;"}
+
+[*Slides created by TODO, including content adapted from<br>HSMA-6 slides by TODO*]{style="color: #497828;"}
+
+[**TODO: pun**]{style="color: #ffe600;"}
+
+:::
+
+:::
+
+::: {.column width="10%"}
+
+:::
+
+::: {.column width="35%"}
+
+![](template/nihr_logo_trimmed.png){width=300px}
+
+![](template/hsma_logo.png){width=200px}
+
+<br>
+
+<div class="hsma-countdown"></div>
+
+<iframe
+  data-src="https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1"
+  data-autoplay
+  style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;"
+  allow="autoplay; encrypted-media; fullscreen"
+  allowfullscreen>
+</iframe>
+
+:::
+
+::::
+
+
+
+
+# TODO: Section title
+
+
+
+
+## TODO: Slide title
+
+TODO: Slide content
+
+
+
+
+
+# Exercise 1
+
+
+
+
+## Exercise 1
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+TODO
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+TODO minutes
+:::
+:::
+
+::: {.callout-tip}
+
+TODO
+
+:::
+
+::: {.callout-note title="Extension"}
+
+TODO
+
+:::
+
+:::
+
+::::
