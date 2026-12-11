@@ -26,13 +26,13 @@ filters:
 
 ::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 1px 0px;"}
 
-**Module TODO "TODO"**
+**Module 1 "An Invitation to Programming"**
 
-Session TODO: TODO
+Session 1G: Forecasting
 
 [Sammi Rosser - Presenter]{style="color: #7ac943;"}
 
-[*Slides created by TODO, including content adapted from<br>HSMA-6 slides by TODO*]{style="color: #497828;"}
+[*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by TODO*]{style="color: #497828;"}
 
 [**TODO: pun**]{style="color: #ffe600;"}
 
@@ -69,17 +69,110 @@ Session TODO: TODO
 
 
 
-# TODO: Section title
+# Forecasting
 
 
 
 
-## TODO: Slide title
+## What is forecasting?
 
-TODO: Slide content
+Forecasting means **using what we know now to estimate what will happen next.**
+
+<br>
+
+:::: {.columns .fragment}
+
+::: {.column width="60%"}
+
+We do it informally all the time:
+
+* Guessing how long your commute will take on a Monday morning.
+* Predicting how busy the supermarket will be on a Saturday.
+
+:::
+
+::: {.column width="40%"}
+
+![](images/cars.jpg){height=250}
+
+:::
+
+::::
+
+::: {.fragment}
+
+Today we'll look at how to do this more formally, with data, models and statistics.
+
+:::
 
 
 
+
+## Forecasting from history alone
+
+:::: {.columns}
+
+::: {.column}
+
+There are two broad ways to build a forecast:
+
+(1) Use only the **history** of the thing we are forecasting. For example, past ED attendance.
+
+(2) Use history **plus other things** that might influence it. For example, weather, bank holidays or local events.
+
+Today, we focus on the first one. The second is trickier.
+
+:::
+
+::: {.column}
+
+::: {.callout-note .fragment title="Why is it tricky to use other factors?"}
+
+Imagine using temperature to help forecast daily ED attendance for next week. You would need:
+
+* Past temperatures, to learn how temperature affected attendance before.
+* The temperature for each future day, because the forecast needs a value for every day it predicts.
+
+But we don't know next week's temperature for certain. We would have to forecast that too.
+
+Using history alone avoids this problem. All we need is the data we already have.
+
+:::
+
+:::
+
+::::
+
+
+
+
+## When does this approach work?
+
+This works when it is safe to assume that **historical patterns will continue into the future**.
+
+![](images/groundhog_day.jpeg)
+
+If a new service opens or a pandemic hits, then forecasts may be wrong.
+
+
+
+
+## A word of caution
+
+Forecasting is difficult!
+
+(1) The future is uncertain - even for advanced mathematical tools
+
+(2) The approach and tools are statistically complex
+
+![](gif/doctor_who_globe.gif)
+
+
+
+
+## Real-world examples
+
+... (will write later)
 
 
 # Exercise 1
