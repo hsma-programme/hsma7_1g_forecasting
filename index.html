@@ -177,43 +177,48 @@
 </section>
 <section id="what-is-forecasting" class="slide level2">
 <h2>What is forecasting?</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><br><br><br></p>
 <p>Forecasting means <strong>using what we know now to estimate what will happen next.</strong></p>
 <p><br></p>
-<div class="columns fragment">
-<div class="column" style="width:60%;">
-<p>We do it informally all the time:</p>
-<ul>
-<li>Guessing how long your commute will take on a Monday morning.</li>
-<li>Predicting how busy the supermarket will be on a Saturday.</li>
-</ul>
-</div><div class="column" style="width:40%;">
-<p><img data-src="images/cars.jpg" height="250"></p>
-</div></div>
-<div class="fragment">
+<div class="fragment" data-fragment-index="0">
+<p>We do it informally all the time.</p>
+</div>
+<p><br></p>
+<div class="fragment" data-fragment-index="1">
 <p>Today we’ll look at how to do this more formally, with data, models and statistics.</p>
 </div>
+</div><div class="column fragment" data-fragment-index="0" style="width:40%;">
+<p><img data-src="images/thinking.png" height="600"></p>
+</div></div>
 </section>
-<section id="forecasting-from-history-alone" class="slide level2">
-<h2>Forecasting from history alone</h2>
-<div class="columns">
-<div class="column">
-<p>There are two broad ways to build a forecast:</p>
-<ol type="1">
-<li><p>Use only the <strong>history</strong> of the thing we are forecasting. For example, past ED attendance.</p></li>
-<li><p>Use history <strong>plus other things</strong> that might influence it. For example, weather, bank holidays or local events.</p></li>
-</ol>
-<p>Today, we focus on the first one. The second is trickier.</p>
-</div><div class="column">
+<section id="when-does-this-approach-work" class="slide level2">
+<h2>When does this approach work?</h2>
+<p>Today, we will use the <strong>history of the thing we are forecasting</strong> to predict its future. For example, we could use past ED attendance data to predict future ED attendance.</p>
 <div class="fragment">
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>This works when we can assume that <strong>historical patterns will continue into the future</strong>.</p>
+<p><img data-src="images/groundhog_day.jpeg" height="250"></p>
 </div>
-<p><strong>Why is it tricky to use other factors?</strong></p>
+<div class="fragment">
+<p>If a new service opens or a pandemic hits, the pattern changes and forecasts may be wrong.</p>
 </div>
-<div class="callout-content">
+</section>
+<section id="using-other-data" class="slide level2">
+<h2>Using other data</h2>
+<p>Our outcome may be influenced by other factors.</p>
+<p>It is possible to incorporate these into a forecast…</p>
+<div class="columns">
+<div class="column fragment">
+<p><strong>Easier:</strong> Reoccurring events with known dates, such as Christmas Day, New Year’s Day, or school holidays.</p>
+<p><img data-src="images/christmas.jpg" height="250"> <!--Image free to use without attribution from Unsplash--></p>
+</div><div class="column fragment">
+<p><strong>Harder:</strong> Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.</p>
+<p><img data-src="images/rain.jpg" height="250"> <!--Image free to use without attribution from Unsplash--></p>
+</div></div>
+</section>
+<section id="why-are-other-factors-tricky" class="slide level2">
+<h2>Why are other factors tricky?</h2>
 <p>Imagine using temperature to help forecast daily ED attendance for next week. You would need:</p>
 <ul>
 <li>Past temperatures, to learn how temperature affected attendance before.</li>
@@ -221,17 +226,6 @@
 </ul>
 <p>But we don’t know next week’s temperature for certain. We would have to forecast that too.</p>
 <p>Using history alone avoids this problem. All we need is the data we already have.</p>
-</div>
-</div>
-</div>
-</div>
-</div></div>
-</section>
-<section id="when-does-this-approach-work" class="slide level2">
-<h2>When does this approach work?</h2>
-<p>This works when it is safe to assume that <strong>historical patterns will continue into the future</strong>.</p>
-<p><img data-src="images/groundhog_day.jpeg"></p>
-<p>If a new service opens or a pandemic hits, then forecasts may be wrong.</p>
 </section>
 <section id="a-word-of-caution" class="slide level2">
 <h2>A word of caution</h2>
@@ -242,9 +236,70 @@
 </ol>
 <p><img data-src="gif/doctor_who_globe.gif"></p>
 </section>
-<section id="real-world-examples" class="slide level2">
-<h2>Real-world examples</h2>
-<p>… (will write later)</p>
+<section id="real-example-1-south-western-ambulance-service" class="slide level2">
+<h2>Real example 1: South Western Ambulance Service</h2>
+<div class="columns">
+<div class="column">
+<p><img data-src="images/swast.jpeg"></p>
+</div><div class="column">
+<ul>
+<li><p>Explored a range of forecasting methods in Python in collaboration with PenCHORD (described in <a href="https://doi.org/10.1186/s12911-023-02218-z" class="uri">https://doi.org/10.1186/s12911-023-02218-z</a>).</p></li>
+<li><p>Now use Python forecasts of ambulance calls, incidents and responses in planning. Using ARIMA, Prophet and ensemble methods.</p></li>
+</ul>
+</div></div>
+</section>
+<section id="real-example-2-sphere-ppl-nhs-severe-patient-harm-forecasting-contest" class="slide level2">
+<h2>Real example 2: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest</h2>
+<div class="columns">
+<div class="column">
+<p><img data-src="images/nhs_bristol.jpg" height="400"></p>
+</div><div class="column">
+<p><br></p>
+<ul>
+<li><p>Forecasting severe patient harm resulting from delays in admitting patients from the Emergency Department. Target outcome: daily estimated avoidable deaths.</p></li>
+<li><p>Using data from the Bristol NHS healthcare system.</p></li>
+<li><p><a href="https://github.com/SPHERE-PPL/NHS-EAD-forecast" class="uri">https://github.com/SPHERE-PPL/NHS-EAD-forecast</a></p></li>
+</ul>
+</div></div>
+</section>
+<section id="real-example-3-nhs-england-ae-forecasting-tool" class="slide level2">
+<h2>Real example 3: NHS England A&amp;E Forecasting Tool</h2>
+<p>https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/</p>
+</section></section>
+<section>
+<section id="python-forecasting-packages" class="title-slide slide level1 center">
+<h1>Python forecasting packages</h1>
+
+</section>
+<section id="python-forecasting-packages-1" class="slide level2">
+<h2>Python forecasting packages</h2>
+<p>TODO… explain what’s available… and why doing nixtla…</p>
+<ul>
+<li>Prophet</li>
+<li>statsmodels</li>
+<li>sktime(?)</li>
+<li>Nixtla</li>
+<li>pmdarima</li>
+<li>Kats</li>
+<li>orbit</li>
+<li>Merlion</li>
+<li>Neural prophet</li>
+<li>darts - includes prophet - but doesn’t have all the nice cross-validation stuff, only train test split</li>
+<li>pytimek</li>
+<li>timesfm</li>
+</ul>
+</section>
+<section id="nixtla" class="slide level2">
+<h2>Nixtla</h2>
+</section></section>
+<section>
+<section id="statsforecast" class="title-slide slide level1 center">
+<h1>StatsForecast</h1>
+
+</section>
+<section id="statsforecast-1" class="slide level2">
+<h2>StatsForecast</h2>
+<p>TODO…</p>
 </section></section>
 <section>
 <section id="exercise-1" class="title-slide slide level1 center">

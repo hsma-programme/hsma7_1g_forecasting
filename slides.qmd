@@ -76,68 +76,31 @@ Session 1G: Forecasting
 
 ## What is forecasting?
 
+:::: {.columns}
+
+::: {.column width="60%"}
+
+<br><br><br>
+
 Forecasting means **using what we know now to estimate what will happen next.**
 
 <br>
 
-:::: {.columns .fragment}
-
-::: {.column width="60%"}
-
-We do it informally all the time:
-
-* Guessing how long your commute will take on a Monday morning.
-* Predicting how busy the supermarket will be on a Saturday.
-
+:::{.fragment fragment-index=0}
+We do it informally all the time.
 :::
 
-::: {.column width="40%"}
+<br>
 
-![](images/cars.jpg){height=250}
-
-:::
-
-::::
-
-::: {.fragment}
-
+:::{.fragment fragment-index=1}
 Today we'll look at how to do this more formally, with data, models and statistics.
+:::
 
 :::
 
+::: {.column .fragment fragment-index=0 width="40%"}
 
-
-
-## Forecasting from history alone
-
-:::: {.columns}
-
-::: {.column}
-
-There are two broad ways to build a forecast:
-
-(1) Use only the **history** of the thing we are forecasting. For example, past ED attendance.
-
-(2) Use history **plus other things** that might influence it. For example, weather, bank holidays or local events.
-
-Today, we focus on the first one. The second is trickier.
-
-:::
-
-::: {.column}
-
-::: {.callout-note .fragment title="Why is it tricky to use other factors?"}
-
-Imagine using temperature to help forecast daily ED attendance for next week. You would need:
-
-* Past temperatures, to learn how temperature affected attendance before.
-* The temperature for each future day, because the forecast needs a value for every day it predicts.
-
-But we don't know next week's temperature for certain. We would have to forecast that too.
-
-Using history alone avoids this problem. All we need is the data we already have.
-
-:::
+![](images/thinking.png){height=600}
 
 :::
 
@@ -148,11 +111,62 @@ Using history alone avoids this problem. All we need is the data we already have
 
 ## When does this approach work?
 
-This works when it is safe to assume that **historical patterns will continue into the future**.
+Today, we will use the **history of the thing we are forecasting** to predict its future. For example, we could use past ED attendance data to predict future ED attendance.
 
-![](images/groundhog_day.jpeg)
+:::{.fragment}
+This works when we can assume that **historical patterns will continue into the future**.
 
-If a new service opens or a pandemic hits, then forecasts may be wrong.
+![](images/groundhog_day.jpeg){height=250}
+:::
+
+:::{.fragment}
+If a new service opens or a pandemic hits, the pattern changes and  forecasts may be wrong.
+:::
+
+
+
+
+## Using other data
+
+Our outcome  may be influenced by other factors.
+
+It is possible to incorporate these into a forecast...
+
+:::: {.columns}
+
+::: {.column .fragment}
+
+**Easier:** Reoccurring events with known dates, such as Christmas Day, New Year's Day, or school holidays.
+
+![](images/christmas.jpg){height=250}
+<!--Image free to use without attribution from Unsplash-->
+
+:::
+
+::: {.column .fragment}
+
+**Harder:** Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.
+
+![](images/rain.jpg){height=250}
+<!--Image free to use without attribution from Unsplash-->
+
+:::
+
+::::
+
+
+
+
+## Why are other factors tricky?
+
+Imagine using temperature to help forecast daily ED attendance for next week. You would need:
+
+* Past temperatures, to learn how temperature affected attendance before.
+* The temperature for each future day, because the forecast needs a value for every day it predicts.
+
+But we don't know next week's temperature for certain. We would have to forecast that too.
+
+Using history alone avoids this problem. All we need is the data we already have.
 
 
 
@@ -170,9 +184,101 @@ Forecasting is difficult!
 
 
 
-## Real-world examples
+## Real example 1: South Western Ambulance Service
 
-... (will write later)
+::: {.columns}
+
+::: {.column}
+
+![](images/swast.jpeg)
+
+:::
+
+::: {.column}
+
+* Explored a range of forecasting methods in Python in collaboration with PenCHORD (described in <https://doi.org/10.1186/s12911-023-02218-z>).
+
+* Now use Python forecasts of ambulance calls, incidents and responses in planning. Using ARIMA, Prophet and ensemble methods.
+
+:::
+
+:::
+
+
+
+
+## Real example 2: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest
+
+::: {.columns}
+
+::: {.column}
+
+![](images/nhs_bristol.jpg){height=400}
+
+:::
+
+::: {.column}
+
+<br>
+
+* Forecasting severe patient harm resulting from delays in admitting patients from the Emergency Department. Target outcome: daily estimated avoidable deaths.
+
+* Using data from the Bristol NHS healthcare system.
+
+* <https://github.com/SPHERE-PPL/NHS-EAD-forecast>
+
+:::
+
+:::
+
+
+
+
+## Real example 3: NHS England A&E Forecasting Tool
+
+https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/
+
+
+
+
+# Python forecasting packages
+
+
+
+
+## Python forecasting packages
+
+TODO... explain what's available... and why doing nixtla...
+
+* Prophet
+* statsmodels
+* sktime(?)
+* Nixtla
+* pmdarima
+* Kats
+* orbit
+* Merlion
+* Neural prophet
+* darts - includes prophet - but doesn't have all the nice cross-validation stuff, only train test split
+* pytimek
+* timesfm
+
+
+## Nixtla
+
+
+
+
+# StatsForecast
+
+
+
+
+## StatsForecast
+
+TODO...
+
+
 
 
 # Exercise 1
