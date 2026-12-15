@@ -1,6 +1,18 @@
 # HSMA-7 Module 1G: Forecasting
 
+## Information for students
+
+### Link to materials
+
 **You can view the slides for this module at: <https://hsma-programme.github.io/hsma7_1g_forecasting/>**
+
+### GitHub codespaces
+
+If you are having trouble completing the exercises on your own machine, you can work on them via GitHub codespaces in the browser.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&repo=1488562788&skip_quickstart=true&ref=main)
+
+When you open codespaces, it will install Python 3.14 and the packages required for the exercises. You can confirm this has set-up correctly by running `python --version` and `pip list` from terminal and checking the list of installed packages.
 
 ![](slides/template/banner_hq.png)
 
