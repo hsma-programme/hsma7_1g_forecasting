@@ -1,3 +1,6 @@
+# This is the environment used to create the slides and to
+# deploy the slides on GitHub pages
+
 pandas==2.3.3
 scipy==1.18.1
 statsforecast==2.1.1
@@ -7,3 +10,4 @@ plotly==7.2.0
 nbformat==5.11.1
 ruff==0.17.7
 ipywidgets==8.1.9
+seaborn==0.13.2
