@@ -76,35 +76,55 @@ Session 1G: Forecasting
 
 ## What is forecasting?
 
-:::: {.columns}
-
-::: {.column width="60%"}
-
-<br><br><br>
-
 Forecasting means **using what we know now to estimate what will happen next.**
 
 <br>
 
-:::{.fragment fragment-index=0}
-We do it informally all the time.
+:::{.fragment}
+We do it informally all the time -
+
+*"I wonder if Tesco will be busy today... it was this time last week."*
+
+*"It always gets harder to park in the city centre in the run up to Christmas"*
 :::
 
 <br>
 
-:::{.fragment fragment-index=1}
+:::{.fragment}
 Today we'll look at how to do this more formally, with data, models and statistics.
 :::
 
+
+
+
+## What could we forecast?
+
+:::{.fragment}
+**Anything we can count over time, where knowing the future helps us plan.**
 :::
 
-::: {.column .fragment fragment-index=0 width="40%"}
+:::: {.columns}
 
-![](images/thinking.png){height=600}
+::: {.column .fragment}
+
+![](images/how_many_ed.png)
+
+:::
+
+::: {.column}
+
+<br><br>
+
+:::{.fragment}
+We could use daily ED attendance data to forecast the number of attendances each day for the next 3 weeks.
+:::
 
 :::
 
 ::::
+
+
+
 
 
 
@@ -126,29 +146,34 @@ If a new service opens or a pandemic hits, the pattern changes and  forecasts ma
 
 
 
-## Using other data
+## Is forecasting the right tool?
 
-Our outcome  may be influenced by other factors.
-
-It is possible to incorporate these into a forecast...
+Before forecasting, consider if it's the right approach.
 
 :::: {.columns}
 
-::: {.column .fragment}
+::: {.column .fragment fragment-index=0 width="40%"}
 
-**Easier:** Reoccurring events with known dates, such as Christmas Day, New Year's Day, or school holidays.
-
-![](images/christmas.jpg){height=250}
-<!--Image free to use without attribution from Unsplash-->
+![](images/how_many_ed.png)
 
 :::
 
-::: {.column .fragment}
+::: {.column width="60%"}
 
-**Harder:** Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.
+::: {.fragment fragment-index=0}
+In this example:
+:::
 
-![](images/rain.jpg){height=250}
-<!--Image free to use without attribution from Unsplash-->
+::: {.fragment}
+* ✅ We have a history of the thing we want to predict.
+* ✅ It shows patterns (trend, weekly or seasonal cycles).
+* ✅ We expect those patterns to continue.
+* ✅ We want a count over time (attendances per day).
+:::
+
+::: {.fragment}
+If the question is different, a different method may be better...
+:::
 
 :::
 
@@ -157,39 +182,104 @@ It is possible to incorporate these into a forecast...
 
 
 
-## Why are more uncertain factors harder to use?
+## Predicting an outcome
 
-Imagine using temperature to help forecast daily ED attendance for next week. You would need:
+:::: {.columns}
 
-:::{.fragment}
-**(1)** Past temperatures, to learn how temperature affected attendance before.
+::: {.column width="40%"}
+
+New question:
+
+![](images/which_patients.png)
+
 :::
 
-:::{.fragment}
-**(2)** The temperature for each future day, because the forecast needs a value for every day it predicts.
+::: {.column .fragment width="60%"}
+
+<br><br>
+
+This is about **individual patients**, not a count over time.
+
+<br>
+
+**Regression or machine learning** learns the link between inputs (age, symptoms, observations) and an outcome (admitted or not). It then predicts the outcome for a new patient.
+
 :::
 
-:::{.fragment}
-... But we don't know next week's temperature for certain. We would have to forecast that too.
+::::
+
+
+
+
+## Understanding drivers
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+New question:
+
+![](images/what_driving.png)
+
 :::
 
-:::{.fragment}
+::: {.column .fragment width="60%"}
 
-Using history alone avoids this problem. All we need is the data we already have.
+<br><br>
+
+Here we use **other variables** to explain or predict attendances, not just past attendances.
+
+<br>
+
+Regression estimates how much each factor matters, so the answer holds more generally, not just for the next 3 weeks.
+
 :::
 
+::::
 
 
 
-## A word of caution
 
-Forecasting is difficult!
+## "What if?" questions
 
-(1) The future is uncertain - even for advanced mathematical tools
+:::: {.columns}
 
-(2) The approach and tools are statistically complex
+::: {.column width="40%"}
 
-![](gif/doctor_who_globe.gif)
+New question:
+
+![](images/what_happens.png)
+
+:::
+
+::: {.column .fragment width="60%"}
+
+<br><br>
+
+The pattern will **change**, so there is no history to learn from, and forecasting is not ideal.
+
+<br>
+
+Instead, **simulation** builds a model of the system and lets us test "what if" questions like this.
+
+:::
+
+::::
+
+
+
+
+## General rule of thumb
+
+**Forecast:** "What will happen if things carry on as they are?"
+
+<br>
+
+**Regression / ML:** "What will happen for this case, given these features?"
+
+<br>
+
+**Simulation:** "What will happen if we change something?"
 
 
 
@@ -266,141 +356,32 @@ Uses Python to create three-week forecasts for A&E department admissions.
 
 
 
-# Is forecasting the right tool?
+## Planning a forecasting project
 
+Before any modelling, ask:
 
+* What **decision** will the forecast support? (short-term operations, resources, long-term strategy)
+* **One** forecast or **several**? (total ED demand, or by condition or age group)
+* How **accurate** does it need to be? Will a single average do?
+* How **far ahead**, and how **often** do forecasts need to be updated?
+* How **frequent is our data**? We can't give daily forecasts from monthly data.
 
+**Talk to the people who need the forecasts before any analysis or modelling.**
 
-## What is forecastable?
 
-Examples of things we might forecast:
 
-* Call volumes to a call centre, to set staffing levels
-* Stock requirements, for inventory management
-* Outpatient appointments
-* Elective operation demand
-* The spread of disease (very complex!)
 
+## Some things are easier to forecast than others
 
+How accurately we can forecast something depends on three things:
 
+1. **How much data we have.** Some methods need a long history to pick up patterns such as weekly or yearly cycles.
 
-## Forecast horizons
+2. **How well we understand what drives it.** Can history alone explain it, or do other factors have a huge influence (e.g., a pandemic, a new service, a heatwave)?
 
-How far ahead do we need to look?
+3. **Whether the forecast can change the outcome.** If people act on a forecast, they may change the thing we predicted.
 
-**Minutes → hours → days → weeks → months → years**
-
-:::{.fragment}
-The horizon should match the decision. Staffing tomorrow needs hours or days. Planning a new ward needs years.
-:::
-
-
-
-
-## What makes something easier to forecast?
-
-**(1) How well we understand what drives it.**
-
-Often, the past history of the thing itself is enough to forecast it well. That's the easy case, and it's what we'll do today.
-
-Some things have several drivers. If those drivers are hard to know *and* matter a lot, the forecast gets harder, and we may need other data too.
-
-Harder doesn't mean "don't forecast". It means the history alone may not be enough.
-
-
-
-
-## What makes something easier to forecast?
-
-**(2) How much data we have.**
-
-Some methods need a lot of history to work well. With a short history, simpler methods are safer.
-
-:::{.fragment}
-**(3) Whether the forecast can change the thing we're forecasting.**
-
-If we act on a forecast, we change the outcome, and we never see what would have happened if we hadn't acted.
-:::
-
-:::{.fragment}
-**Example:** we forecast a bed shortage and open extra beds. The shortage doesn't happen, so the forecast looks wrong, even if it was right.
-:::
-
-:::{.fragment}
-This is different from weather. Forecasting rain doesn't change the rain. But forecasting a Covid surge led to action that changed the surge.
-:::
-
-
-
-
-## Other ways to look ahead
-
-Time series forecasting is not the only way to tackle "future" problems in healthcare. It is just the one we cover today.
-
-Today's question looks like: **"How many X will there be next week?"** We answer it from the history of X, and sometimes other factors too.
-
-Some questions about the future are shaped differently.
-
-
-
-
-## A different question: which patients?
-
-**"Which patients in ED right now will need a bed?"**
-
-* Predict an outcome for **each patient** from their details, such as age and observations.
-* This uses regression or machine learning, with patients as the rows, not days.
-* Add the predictions up to estimate the beds needed in the next 24 hours.
-
-:::{.fragment}
-The methods overlap. Regression and machine learning can also forecast a time series, and time series methods can also use other factors. The shape of the question is what differs.
-:::
-
-
-
-
-## A different question: what if?
-
-**"What will happen to our waiting list if we add a clinic?"**
-
-:::{.fragment}
-You **can** forecast a waiting list from its past lengths.
-:::
-
-:::{.fragment}
-But this assumes things stay the same: the number joining and the number leaving.
-:::
-
-:::{.fragment}
-To test a change, you can use **discrete event simulation**. It models patients joining, waiting and leaving, so you can change something and see what happens.
-:::
-
-
-
-## Question everything
-
-What are the decisions that forecasting will support?
-Short term operational
-Determining future resource requirements
-Strategic planning over the long term?
-
-Do you need to forecast one, or multiple things? 
-Example: Total Emergency Dept. demand, or demand per condition, age group, etc.
-
-What level of forecast accuracy is needed to support decisions? 
-Will the mean suffice? Requester may not have considered!
-
-How far ahead do you need to forecast? (A.k.a. horizon)
-
-What is the frequency of your data? 
-(e.g. weekly, monthly, daily, hourly)
-We can’t provide daily forecasts if only monthly data available.
-
-How frequently are forecasts needed?
-
-Important that need of organisation matches what can be (well) forecast
-
-Make sure you spend time talking to the people who need the forecasts to understand their needs before doing any analysis and modelling!
+***Example:** A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks "wrong".*
 
 
 
@@ -412,26 +393,18 @@ Make sure you spend time talking to the people who need the forecasts to underst
 
 ## Time series data
 
-Today we will be working with time series data
+When forecasting, we are using **time series data:** values recorded over time.
 
-these are values recorded over time.
+For example, the daily number of ambulance responses.
 
-historical time patterns
+![Image from <https://doi.org/10.1186/s12911-023-02218-z>](images/daily_responses.jpg)
 
-For example:
+It looks like there might be some repeating patterns in the data - and the time series methods we'll talk about today will help us to identify them. 
 
-* Monthly number of patients taken to ED by ambulance
-* Daily number of patients admitted with respiratory disease
-* Quarterly sales of toilet rolls in the UK
 
-## Patterns in time series data
 
-show example plot
-where see patterns
 
-It looks like there might be some repeating patterns in the data - and the time series methods we’ll talk about today will help us to identify them. 
-
-## trend
+## Trend
 
 show example of trend
 
@@ -607,3 +580,164 @@ about cross validation
 # exercise 3
 
 do cross validation
+
+
+
+
+
+
+
+<!--
+
+MOVE THIS TO LATER ON WHEN ACTUALLY SETTING UP FORECASTING MODELS
+
+
+## 
+
+::: {.callout-note}
+
+**Data interval** = How often we get a data point, and so how often we forecast.
+
+Ever hour, daily, monthly? In this example, daily.
+
+:::
+
+::: {.callout-note}
+
+**Horizon** = How far into the future we forecast.
+
+Next 24 hours, 7 days, 3 years? In this example, 3 weeks.
+
+:::
+
+::: {.callout-note title="How do we choose the data interval and horizon?"}
+
+**Start with the decision the forecast will inform.** How far do we need to plan ahead?
+
+We can only forecast as finely as we record data. Hourly data can be aggregated to daily, but not the reverse.
+
+:::
+
+
+
+## Sampling interval
+
+The sampling interval is how often we get a data point.
+
+Hourly, daily, weekly, monthly?
+
+## How far ahead?
+
+Two things to separate:
+
+:::: {.columns}
+
+::: {.column}
+
+**Data interval**
+
+How often we get a data point
+
+Hourly, daily, weekly, monthly?
+
+:::
+
+::: {.column}
+
+**Horizon**
+
+How far into the future we forecast.
+
+*Next 24 hours, next 7 days, next 3 years*
+
+:::
+
+::::
+
+:::{.fragment}
+**Example:** daily ED attendances (interval = day), forecast for the next 7 days (horizon = 7 days).
+:::
+We can forecast many things - for example:
+
+* Call volumes to a call centre, to set staffing
+* Stock needed, for inventory
+* Outpatient appointments and elective operation demand
+* The spread of disease (very complex!)
+
+These can be forecast over many horizons
+
+**Minutes → hours → days → weeks → months → years**
+
+The horizon should match the decision: hours or days for staffing tomorrow, years for planning a new ward.
+
+-->
+
+
+
+<!--
+
+MOVE THIS TO BE LATER ON IN THE DAY
+ONCE UNDERSTAND USING HISTORICAL DATA
+
+## Using other data
+
+Our outcome  may be influenced by other factors.
+
+It is possible to incorporate these into a forecast...
+
+:::: {.columns}
+
+::: {.column .fragment}
+
+**Easier:** Reoccurring events with known dates, such as Christmas Day, New Year's Day, or school holidays.
+
+![](images/christmas.jpg){height=250}
+Image free to use without attribution from Unsplash
+
+:::
+
+::: {.column .fragment}
+
+**Harder:** Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.
+
+![](images/rain.jpg){height=250}
+Image free to use without attribution from Unsplash
+
+:::
+
+::::
+
+
+
+
+## Why are more uncertain factors harder to use?
+
+Imagine using temperature to help forecast daily ED attendance for next week. You would need:
+
+:::{.fragment}
+**(1)** Past temperatures, to learn how temperature affected attendance before.
+:::
+
+:::{.fragment}
+**(2)** The temperature for each future day, because the forecast needs a value for every day it predicts.
+:::
+
+:::{.fragment}
+... But we don't know next week's temperature for certain. We would have to forecast that too.
+:::
+
+:::{.fragment}
+
+Using history alone avoids this problem. All we need is the data we already have.
+:::
+
+**Easier:** the thing's own history is enough to predict it, and we have plenty of data.
+
+**Harder:**
+
+* Several drivers matter and are hard to know (see weather earlier). This doesn't mean "don't forecast". It means history alone may not be enough.
+* We have little history. Some methods need a lot of data.
+* Acting on the forecast changes the outcome. If we forecast a bed shortage and open extra beds, the shortage doesn't happen, so the forecast looks wrong even if it was right.
+
+
+-->
