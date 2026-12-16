@@ -7,7 +7,7 @@ filters:
   - bergam0t/value-box
 ---
 
-##
+## {.slide data-menu-title="Welcome to HSMA"}
 
 <audio
   controls
@@ -157,16 +157,26 @@ It is possible to incorporate these into a forecast...
 
 
 
-## Why are other factors tricky?
+## Why are more uncertain factors harder to use?
 
 Imagine using temperature to help forecast daily ED attendance for next week. You would need:
 
-* Past temperatures, to learn how temperature affected attendance before.
-* The temperature for each future day, because the forecast needs a value for every day it predicts.
+:::{.fragment}
+**(1)** Past temperatures, to learn how temperature affected attendance before.
+:::
 
-But we don't know next week's temperature for certain. We would have to forecast that too.
+:::{.fragment}
+**(2)** The temperature for each future day, because the forecast needs a value for every day it predicts.
+:::
+
+:::{.fragment}
+... But we don't know next week's temperature for certain. We would have to forecast that too.
+:::
+
+:::{.fragment}
 
 Using history alone avoids this problem. All we need is the data we already have.
+:::
 
 
 
@@ -184,7 +194,14 @@ Forecasting is difficult!
 
 
 
-## Real example 1: South Western Ambulance Service
+## [Real example 1: Liverpool University Hospitals (Yu Qiao, HSMA 6)]{style='font-size: 80%;'}
+
+[![](images/case_study_forecast_ae.png){height=600}](https://hsma.co.uk/previous_projects/hsma_6/H6_6011_Forecasting_modelling_for_A&E_attendance/index.html)
+
+
+
+
+## [Real example 2: South Western Ambulance Service]{style='font-size: 80%;'}
 
 ::: {.columns}
 
@@ -207,11 +224,13 @@ Forecasting is difficult!
 
 
 
-## Real example 2: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest
+## [Real example 3: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest]{style='font-size: 80%;'}
 
 ::: {.columns}
 
 ::: {.column}
+
+<br>
 
 ![](images/nhs_bristol.jpg){height=400}
 
@@ -225,6 +244,8 @@ Forecasting is difficult!
 
 * Using data from the Bristol NHS healthcare system.
 
+* Ran a competition to find the best forecasts (using R or Python).
+
 * <https://github.com/SPHERE-PPL/NHS-EAD-forecast>
 
 :::
@@ -234,9 +255,235 @@ Forecasting is difficult!
 
 
 
-## Real example 3: NHS England A&E Forecasting Tool
+## [Real example 4: NHS England A&E Forecasting Tool]{style='font-size: 80%;'}
 
-https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/
+Uses Python to create three-week forecasts for A&E department admissions.
+
+<https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/>
+
+![Screenshot from [NHS England Data Science](https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/) (Open Government Licence v3.0)](images/nhs_england_ae_forecasting_tool.png){height=380}
+
+
+
+
+# Is forecasting the right tool?
+
+
+
+
+## What is forecastable?
+
+Examples of things we might forecast:
+
+* Call volumes to a call centre, to set staffing levels
+* Stock requirements, for inventory management
+* Outpatient appointments
+* Elective operation demand
+* The spread of disease (very complex!)
+
+
+
+
+## Forecast horizons
+
+How far ahead do we need to look?
+
+**Minutes → hours → days → weeks → months → years**
+
+:::{.fragment}
+The horizon should match the decision. Staffing tomorrow needs hours or days. Planning a new ward needs years.
+:::
+
+
+
+
+## What makes something easier to forecast?
+
+**(1) How well we understand what drives it.**
+
+Often, the past history of the thing itself is enough to forecast it well. That's the easy case, and it's what we'll do today.
+
+Some things have several drivers. If those drivers are hard to know *and* matter a lot, the forecast gets harder, and we may need other data too.
+
+Harder doesn't mean "don't forecast". It means the history alone may not be enough.
+
+
+
+
+## What makes something easier to forecast?
+
+**(2) How much data we have.**
+
+Some methods need a lot of history to work well. With a short history, simpler methods are safer.
+
+:::{.fragment}
+**(3) Whether the forecast can change the thing we're forecasting.**
+
+If we act on a forecast, we change the outcome, and we never see what would have happened if we hadn't acted.
+:::
+
+:::{.fragment}
+**Example:** we forecast a bed shortage and open extra beds. The shortage doesn't happen, so the forecast looks wrong, even if it was right.
+:::
+
+:::{.fragment}
+This is different from weather. Forecasting rain doesn't change the rain. But forecasting a Covid surge led to action that changed the surge.
+:::
+
+
+
+
+## Other ways to look ahead
+
+Time series forecasting is not the only way to tackle "future" problems in healthcare. It is just the one we cover today.
+
+Today's question looks like: **"How many X will there be next week?"** We answer it from the history of X, and sometimes other factors too.
+
+Some questions about the future are shaped differently.
+
+
+
+
+## A different question: which patients?
+
+**"Which patients in ED right now will need a bed?"**
+
+* Predict an outcome for **each patient** from their details, such as age and observations.
+* This uses regression or machine learning, with patients as the rows, not days.
+* Add the predictions up to estimate the beds needed in the next 24 hours.
+
+:::{.fragment}
+The methods overlap. Regression and machine learning can also forecast a time series, and time series methods can also use other factors. The shape of the question is what differs.
+:::
+
+
+
+
+## A different question: what if?
+
+**"What will happen to our waiting list if we add a clinic?"**
+
+:::{.fragment}
+You **can** forecast a waiting list from its past lengths.
+:::
+
+:::{.fragment}
+But this assumes things stay the same: the number joining and the number leaving.
+:::
+
+:::{.fragment}
+To test a change, you can use **discrete event simulation**. It models patients joining, waiting and leaving, so you can change something and see what happens.
+:::
+
+
+
+## Question everything
+
+What are the decisions that forecasting will support?
+Short term operational
+Determining future resource requirements
+Strategic planning over the long term?
+
+Do you need to forecast one, or multiple things? 
+Example: Total Emergency Dept. demand, or demand per condition, age group, etc.
+
+What level of forecast accuracy is needed to support decisions? 
+Will the mean suffice? Requester may not have considered!
+
+How far ahead do you need to forecast? (A.k.a. horizon)
+
+What is the frequency of your data? 
+(e.g. weekly, monthly, daily, hourly)
+We can’t provide daily forecasts if only monthly data available.
+
+How frequently are forecasts needed?
+
+Important that need of organisation matches what can be (well) forecast
+
+Make sure you spend time talking to the people who need the forecasts to understand their needs before doing any analysis and modelling!
+
+
+
+
+# Time series
+
+
+
+
+## Time series data
+
+Today we will be working with time series data
+
+these are values recorded over time.
+
+historical time patterns
+
+For example:
+
+* Monthly number of patients taken to ED by ambulance
+* Daily number of patients admitted with respiratory disease
+* Quarterly sales of toilet rolls in the UK
+
+## Patterns in time series data
+
+show example plot
+where see patterns
+
+It looks like there might be some repeating patterns in the data - and the time series methods we’ll talk about today will help us to identify them. 
+
+## trend
+
+show example of trend
+
+## Seasonality
+
+show example of seasonality
+
+explain daily, monthly, yearly
+
+
+
+
+# Benchmark forecasting models
+
+
+
+
+## Benchmark models
+
+starting with these
+naive methods
+should always use before getting sophisicated
+a clever model may not be as a good as you think
+it may even be worse
+burden is on you as a forecast to provde your method is better
+
+
+
+## Naive models: Naive 1
+
+Naive 1: Carry the last observation forward
+
+
+
+
+## Naive models: Seasonal naive
+
+Seasonal Naive: Carry the last observation from same period forward
+
+
+
+
+## Naive models: Drift
+
+Drift: Introduce a simple trend into Naive 1
+
+
+
+
+## Naive models: Average
+
+Average: Mean of the time series
 
 
 
@@ -274,9 +521,14 @@ TODO... explain what's available... and why doing nixtla...
 
 
 
-## StatsForecast
+# Using StatsForecast to create naive models
 
-TODO...
+## TODO
+
+show how to set up statsforeast
+install
+set up data
+and run naive models
 
 
 
@@ -322,3 +574,36 @@ TODO
 :::
 
 ::::
+
+
+
+
+# other models
+
+## other models
+
+talk about some of the other models
+
+## prediction intervals
+
+talk about prediction intervals
+
+# xercise 2
+
+do other models
+
+do prediction intervals
+
+# evaluating
+
+## evaluating
+
+talk about evaluating
+
+about errors
+
+about cross validation
+
+# exercise 3
+
+do cross validation
