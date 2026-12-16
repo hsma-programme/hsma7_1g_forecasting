@@ -141,7 +141,7 @@
 </div>
 
 </section>
-<section id="section" class="slide level2">
+<section id="section" class="slide level2" data-menu-title="Welcome to HSMA">
 <h2></h2>
 <audio controls="" data-autoplay="" preload="auto" src="https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3">
 </audio>
@@ -177,20 +177,31 @@
 </section>
 <section id="what-is-forecasting" class="slide level2">
 <h2>What is forecasting?</h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<p><br><br><br></p>
 <p>Forecasting means <strong>using what we know now to estimate what will happen next.</strong></p>
 <p><br></p>
-<div class="fragment" data-fragment-index="0">
-<p>We do it informally all the time.</p>
+<div class="fragment">
+<p>We do it informally all the time -</p>
+<p><em>“I wonder if Tesco will be busy today… it was this time last week.”</em></p>
+<p><em>“It always gets harder to park in the city centre in the run up to Christmas”</em></p>
 </div>
 <p><br></p>
-<div class="fragment" data-fragment-index="1">
+<div class="fragment">
 <p>Today we’ll look at how to do this more formally, with data, models and statistics.</p>
 </div>
-</div><div class="column fragment" data-fragment-index="0" style="width:40%;">
-<p><img data-src="images/thinking.png" height="600"></p>
+</section>
+<section id="what-could-we-forecast" class="slide level2">
+<h2>What could we forecast?</h2>
+<div class="fragment">
+<p><strong>Anything we can count over time, where knowing the future helps us plan.</strong></p>
+</div>
+<div class="columns">
+<div class="column fragment">
+<p><img data-src="images/how_many_ed.png"></p>
+</div><div class="column">
+<p><br><br></p>
+<div class="fragment">
+<p>We could use daily ED attendance data to forecast the number of attendances each day for the next 3 weeks.</p>
+</div>
 </div></div>
 </section>
 <section id="when-does-this-approach-work" class="slide level2">
@@ -204,40 +215,82 @@
 <p>If a new service opens or a pandemic hits, the pattern changes and forecasts may be wrong.</p>
 </div>
 </section>
-<section id="using-other-data" class="slide level2">
-<h2>Using other data</h2>
-<p>Our outcome may be influenced by other factors.</p>
-<p>It is possible to incorporate these into a forecast…</p>
+<section id="is-forecasting-the-right-tool" class="slide level2">
+<h2>Is forecasting the right tool?</h2>
+<p>Before forecasting, consider if it’s the right approach.</p>
 <div class="columns">
-<div class="column fragment">
-<p><strong>Easier:</strong> Reoccurring events with known dates, such as Christmas Day, New Year’s Day, or school holidays.</p>
-<p><img data-src="images/christmas.jpg" height="250"> <!--Image free to use without attribution from Unsplash--></p>
-</div><div class="column fragment">
-<p><strong>Harder:</strong> Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.</p>
-<p><img data-src="images/rain.jpg" height="250"> <!--Image free to use without attribution from Unsplash--></p>
+<div class="column fragment" data-fragment-index="0" style="width:40%;">
+<p><img data-src="images/how_many_ed.png"></p>
+</div><div class="column" style="width:60%;">
+<div class="fragment" data-fragment-index="0">
+<p>In this example:</p>
+</div>
+<div class="fragment">
+<ul>
+<li>✅ We have a history of the thing we want to predict.</li>
+<li>✅ It shows patterns (trend, weekly or seasonal cycles).</li>
+<li>✅ We expect those patterns to continue.</li>
+<li>✅ We want a count over time (attendances per day).</li>
+</ul>
+</div>
+<div class="fragment">
+<p>If the question is different, a different method may be better…</p>
+</div>
 </div></div>
 </section>
-<section id="why-are-other-factors-tricky" class="slide level2">
-<h2>Why are other factors tricky?</h2>
-<p>Imagine using temperature to help forecast daily ED attendance for next week. You would need:</p>
-<ul>
-<li>Past temperatures, to learn how temperature affected attendance before.</li>
-<li>The temperature for each future day, because the forecast needs a value for every day it predicts.</li>
-</ul>
-<p>But we don’t know next week’s temperature for certain. We would have to forecast that too.</p>
-<p>Using history alone avoids this problem. All we need is the data we already have.</p>
+<section id="predicting-an-outcome" class="slide level2">
+<h2>Predicting an outcome</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>New question:</p>
+<p><img data-src="images/which_patients.png"></p>
+</div><div class="column fragment" style="width:60%;">
+<p><br><br></p>
+<p>This is about <strong>individual patients</strong>, not a count over time.</p>
+<p><br></p>
+<p><strong>Regression or machine learning</strong> learns the link between inputs (age, symptoms, observations) and an outcome (admitted or not). It then predicts the outcome for a new patient.</p>
+</div></div>
 </section>
-<section id="a-word-of-caution" class="slide level2">
-<h2>A word of caution</h2>
-<p>Forecasting is difficult!</p>
-<ol type="1">
-<li><p>The future is uncertain - even for advanced mathematical tools</p></li>
-<li><p>The approach and tools are statistically complex</p></li>
-</ol>
-<p><img data-src="gif/doctor_who_globe.gif"></p>
+<section id="understanding-drivers" class="slide level2">
+<h2>Understanding drivers</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>New question:</p>
+<p><img data-src="images/what_driving.png"></p>
+</div><div class="column fragment" style="width:60%;">
+<p><br><br></p>
+<p>Here we use <strong>other variables</strong> to explain or predict attendances, not just past attendances.</p>
+<p><br></p>
+<p>Regression estimates how much each factor matters, so the answer holds more generally, not just for the next 3 weeks.</p>
+</div></div>
 </section>
-<section id="real-example-1-south-western-ambulance-service" class="slide level2">
-<h2>Real example 1: South Western Ambulance Service</h2>
+<section id="what-if-questions" class="slide level2">
+<h2>“What if?” questions</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>New question:</p>
+<p><img data-src="images/what_happens.png"></p>
+</div><div class="column fragment" style="width:60%;">
+<p><br><br></p>
+<p>The pattern will <strong>change</strong>, so there is no history to learn from, and forecasting is not ideal.</p>
+<p><br></p>
+<p>Instead, <strong>simulation</strong> builds a model of the system and lets us test “what if” questions like this.</p>
+</div></div>
+</section>
+<section id="general-rule-of-thumb" class="slide level2">
+<h2>General rule of thumb</h2>
+<p><strong>Forecast:</strong> “What will happen if things carry on as they are?”</p>
+<p><br></p>
+<p><strong>Regression / ML:</strong> “What will happen for this case, given these features?”</p>
+<p><br></p>
+<p><strong>Simulation:</strong> “What will happen if we change something?”</p>
+</section>
+<section id="real-example-1-liverpool-university-hospitals-yu-qiao-hsma-6" class="slide level2">
+<h2><span style="font-size: 80%;">Real example 1: Liverpool University Hospitals (Yu Qiao, HSMA 6)</span></h2>
+<p><a href="https://hsma.co.uk/previous_projects/hsma_6/H6_6011_Forecasting_modelling_for_A&amp;E_attendance/index.html"><img data-src="images/case_study_forecast_ae.png" height="600"></a></p>
+</section>
+<section id="real-example-2-south-western-ambulance-service" class="slide level2">
+<h2><span style="font-size: 80%;">Real example 2: South Western Ambulance Service</span></h2>
 <div class="columns">
 <div class="column">
 <p><img data-src="images/swast.jpeg"></p>
@@ -248,23 +301,105 @@
 </ul>
 </div></div>
 </section>
-<section id="real-example-2-sphere-ppl-nhs-severe-patient-harm-forecasting-contest" class="slide level2">
-<h2>Real example 2: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest</h2>
+<section id="real-example-3-sphere-ppl-nhs-severe-patient-harm-forecasting-contest" class="slide level2">
+<h2><span style="font-size: 80%;">Real example 3: SPHERE-PPL NHS Severe Patient Harm Forecasting Contest</span></h2>
 <div class="columns">
 <div class="column">
+<p><br></p>
 <p><img data-src="images/nhs_bristol.jpg" height="400"></p>
 </div><div class="column">
 <p><br></p>
 <ul>
 <li><p>Forecasting severe patient harm resulting from delays in admitting patients from the Emergency Department. Target outcome: daily estimated avoidable deaths.</p></li>
 <li><p>Using data from the Bristol NHS healthcare system.</p></li>
+<li><p>Ran a competition to find the best forecasts (using R or Python).</p></li>
 <li><p><a href="https://github.com/SPHERE-PPL/NHS-EAD-forecast" class="uri">https://github.com/SPHERE-PPL/NHS-EAD-forecast</a></p></li>
 </ul>
 </div></div>
 </section>
-<section id="real-example-3-nhs-england-ae-forecasting-tool" class="slide level2">
-<h2>Real example 3: NHS England A&amp;E Forecasting Tool</h2>
-<p>https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/</p>
+<section id="real-example-4-nhs-england-ae-forecasting-tool" class="slide level2">
+<h2><span style="font-size: 80%;">Real example 4: NHS England A&amp;E Forecasting Tool</span></h2>
+<p>Uses Python to create three-week forecasts for A&amp;E department admissions.</p>
+<p><a href="https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/" class="uri">https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/nhs_england_ae_forecasting_tool.png" height="380"></p>
+<figcaption>Screenshot from <a href="https://nhsengland.github.io/datascience/our_work/a_and_e_forecasting_tool/">NHS England Data Science</a> (Open Government Licence v3.0)</figcaption>
+</figure>
+</div>
+</section>
+<section id="planning-a-forecasting-project" class="slide level2">
+<h2>Planning a forecasting project</h2>
+<p>Before any modelling, ask:</p>
+<ul>
+<li>What <strong>decision</strong> will the forecast support? (short-term operations, resources, long-term strategy)</li>
+<li><strong>One</strong> forecast or <strong>several</strong>? (total ED demand, or by condition or age group)</li>
+<li>How <strong>accurate</strong> does it need to be? Will a single average do?</li>
+<li>How <strong>far ahead</strong>, and how <strong>often</strong> do forecasts need to be updated?</li>
+<li>How <strong>frequent is our data</strong>? We can’t give daily forecasts from monthly data.</li>
+</ul>
+<p><strong>Talk to the people who need the forecasts before any analysis or modelling.</strong></p>
+</section>
+<section id="some-things-are-easier-to-forecast-than-others" class="slide level2">
+<h2>Some things are easier to forecast than others</h2>
+<p>How accurately we can forecast something depends on three things:</p>
+<ol type="1">
+<li><p><strong>How much data we have.</strong> Some methods need a long history to pick up patterns such as weekly or yearly cycles.</p></li>
+<li><p><strong>How well we understand what drives it.</strong> Can history alone explain it, or do other factors have a huge influence (e.g., a pandemic, a new service, a heatwave)?</p></li>
+<li><p><strong>Whether the forecast can change the outcome.</strong> If people act on a forecast, they may change the thing we predicted.</p></li>
+</ol>
+<p><em><strong>Example:</strong> A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks “wrong”.</em></p>
+</section></section>
+<section>
+<section id="time-series" class="title-slide slide level1 center">
+<h1>Time series</h1>
+
+</section>
+<section id="time-series-data" class="slide level2">
+<h2>Time series data</h2>
+<p>When forecasting, we are using <strong>time series data:</strong> values recorded over time.</p>
+<p>For example, the daily number of ambulance responses.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/daily_responses.jpg"></p>
+<figcaption>Image from <a href="https://doi.org/10.1186/s12911-023-02218-z" class="uri">https://doi.org/10.1186/s12911-023-02218-z</a></figcaption>
+</figure>
+</div>
+<p>It looks like there might be some repeating patterns in the data - and the time series methods we’ll talk about today will help us to identify them.</p>
+</section>
+<section id="trend" class="slide level2">
+<h2>Trend</h2>
+<p>show example of trend</p>
+</section>
+<section id="seasonality" class="slide level2">
+<h2>Seasonality</h2>
+<p>show example of seasonality</p>
+<p>explain daily, monthly, yearly</p>
+</section></section>
+<section>
+<section id="benchmark-forecasting-models" class="title-slide slide level1 center">
+<h1>Benchmark forecasting models</h1>
+
+</section>
+<section id="benchmark-models" class="slide level2">
+<h2>Benchmark models</h2>
+<p>starting with these naive methods should always use before getting sophisicated a clever model may not be as a good as you think it may even be worse burden is on you as a forecast to provde your method is better</p>
+</section>
+<section id="naive-models-naive-1" class="slide level2">
+<h2>Naive models: Naive 1</h2>
+<p>Naive 1: Carry the last observation forward</p>
+</section>
+<section id="naive-models-seasonal-naive" class="slide level2">
+<h2>Naive models: Seasonal naive</h2>
+<p>Seasonal Naive: Carry the last observation from same period forward</p>
+</section>
+<section id="naive-models-drift" class="slide level2">
+<h2>Naive models: Drift</h2>
+<p>Drift: Introduce a simple trend into Naive 1</p>
+</section>
+<section id="naive-models-average" class="slide level2">
+<h2>Naive models: Average</h2>
+<p>Average: Mean of the time series</p>
 </section></section>
 <section>
 <section id="python-forecasting-packages" class="title-slide slide level1 center">
@@ -292,14 +427,19 @@
 <section id="nixtla" class="slide level2">
 <h2>Nixtla</h2>
 </section></section>
-<section>
 <section id="statsforecast" class="title-slide slide level1 center">
 <h1>StatsForecast</h1>
 
 </section>
-<section id="statsforecast-1" class="slide level2">
-<h2>StatsForecast</h2>
-<p>TODO…</p>
+
+<section>
+<section id="using-statsforecast-to-create-naive-models" class="title-slide slide level1 center">
+<h1>Using StatsForecast to create naive models</h1>
+
+</section>
+<section id="todo" class="slide level2">
+<h2>TODO</h2>
+<p>show how to set up statsforeast install set up data and run naive models</p>
 </section></section>
 <section>
 <section id="exercise-1" class="title-slide slide level1 center">
@@ -346,8 +486,193 @@
 </div>
 </div>
 </div></div>
-
 </section></section>
+<section>
+<section id="other-models" class="title-slide slide level1 center">
+<h1>other models</h1>
+
+</section>
+<section id="other-models-1" class="slide level2">
+<h2>other models</h2>
+<p>talk about some of the other models</p>
+</section>
+<section id="prediction-intervals" class="slide level2">
+<h2>prediction intervals</h2>
+<p>talk about prediction intervals</p>
+</section></section>
+<section id="xercise-2" class="title-slide slide level1 center">
+<h1>xercise 2</h1>
+<p>do other models</p>
+<p>do prediction intervals</p>
+</section>
+
+<section>
+<section id="evaluating" class="title-slide slide level1 center">
+<h1>evaluating</h1>
+
+</section>
+<section id="evaluating-1" class="slide level2">
+<h2>evaluating</h2>
+<p>talk about evaluating</p>
+<p>about errors</p>
+<p>about cross validation</p>
+</section></section>
+<section id="exercise-3" class="title-slide slide level1 center">
+<h1>exercise 3</h1>
+<p>do cross validation</p>
+<!--
+
+MOVE THIS TO LATER ON WHEN ACTUALLY SETTING UP FORECASTING MODELS
+
+
+## 
+
+::: {.callout-note}
+
+**Data interval** = How often we get a data point, and so how often we forecast.
+
+Ever hour, daily, monthly? In this example, daily.
+
+:::
+
+::: {.callout-note}
+
+**Horizon** = How far into the future we forecast.
+
+Next 24 hours, 7 days, 3 years? In this example, 3 weeks.
+
+:::
+
+::: {.callout-note title="How do we choose the data interval and horizon?"}
+
+**Start with the decision the forecast will inform.** How far do we need to plan ahead?
+
+We can only forecast as finely as we record data. Hourly data can be aggregated to daily, but not the reverse.
+
+:::
+
+
+
+## Sampling interval
+
+The sampling interval is how often we get a data point.
+
+Hourly, daily, weekly, monthly?
+
+## How far ahead?
+
+Two things to separate:
+
+:::: {.columns}
+
+::: {.column}
+
+**Data interval**
+
+How often we get a data point
+
+Hourly, daily, weekly, monthly?
+
+:::
+
+::: {.column}
+
+**Horizon**
+
+How far into the future we forecast.
+
+*Next 24 hours, next 7 days, next 3 years*
+
+:::
+
+::::
+
+:::{.fragment}
+**Example:** daily ED attendances (interval = day), forecast for the next 7 days (horizon = 7 days).
+:::
+We can forecast many things - for example:
+
+* Call volumes to a call centre, to set staffing
+* Stock needed, for inventory
+* Outpatient appointments and elective operation demand
+* The spread of disease (very complex!)
+
+These can be forecast over many horizons
+
+**Minutes → hours → days → weeks → months → years**
+
+The horizon should match the decision: hours or days for staffing tomorrow, years for planning a new ward.
+
+-->
+<!--
+
+MOVE THIS TO BE LATER ON IN THE DAY
+ONCE UNDERSTAND USING HISTORICAL DATA
+
+## Using other data
+
+Our outcome  may be influenced by other factors.
+
+It is possible to incorporate these into a forecast...
+
+:::: {.columns}
+
+::: {.column .fragment}
+
+**Easier:** Reoccurring events with known dates, such as Christmas Day, New Year's Day, or school holidays.
+
+![](images/christmas.jpg){height=250}
+Image free to use without attribution from Unsplash
+
+:::
+
+::: {.column .fragment}
+
+**Harder:** Factors that are themselves uncertain, such as weather, local outbreaks or status of other health services.
+
+![](images/rain.jpg){height=250}
+Image free to use without attribution from Unsplash
+
+:::
+
+::::
+
+
+
+
+## Why are more uncertain factors harder to use?
+
+Imagine using temperature to help forecast daily ED attendance for next week. You would need:
+
+:::{.fragment}
+**(1)** Past temperatures, to learn how temperature affected attendance before.
+:::
+
+:::{.fragment}
+**(2)** The temperature for each future day, because the forecast needs a value for every day it predicts.
+:::
+
+:::{.fragment}
+... But we don't know next week's temperature for certain. We would have to forecast that too.
+:::
+
+:::{.fragment}
+
+Using history alone avoids this problem. All we need is the data we already have.
+:::
+
+**Easier:** the thing's own history is enough to predict it, and we have plenty of data.
+
+**Harder:**
+
+* Several drivers matter and are hard to know (see weather earlier). This doesn't mean "don't forecast". It means history alone may not be enough.
+* We have little history. Some methods need a lot of data.
+* Acting on the forecast changes the outcome. If we forecast a bed shortage and open extra beds, the shortage doesn't happen, so the forecast looks wrong even if it was right.
+
+
+-->
+
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="template/hsma_logo.png" class="slide-logo"></p>
