@@ -5,6 +5,7 @@ metadata-files:
   - template/slides.yml
 filters:
   - bergam0t/value-box
+  - bergam0t/focus-list
 ---
 
 ## {.slide data-menu-title="Welcome to HSMA"}
@@ -164,7 +165,7 @@ Before forecasting, consider if it's the right approach.
 In this example:
 :::
 
-::: {.fragment}
+::: {.focus-list}
 * ✅ We have a history of the thing we want to predict.
 * ✅ It shows patterns (trend, weekly or seasonal cycles).
 * ✅ We expect those patterns to continue.
@@ -194,15 +195,19 @@ New question:
 
 :::
 
-::: {.column .fragment width="60%"}
+::: {.column width="60%"}
 
 <br><br>
 
+:::{.fragment}
 This is about **individual patients**, not a count over time.
+:::
 
 <br>
 
+:::{.fragment}
 **Regression or machine learning** learns the link between inputs (age, symptoms, observations) and an outcome (admitted or not). It then predicts the outcome for a new patient.
+:::
 
 :::
 
@@ -223,15 +228,19 @@ New question:
 
 :::
 
-::: {.column .fragment width="60%"}
+::: {.column width="60%"}
 
 <br><br>
 
+:::{.fragment}
 Here we use **other variables** to explain or predict attendances, not just past attendances.
+:::
 
 <br>
 
+:::{.fragment}
 Regression estimates how much each factor matters, so the answer holds more generally, not just for the next 3 weeks.
+:::
 
 :::
 
@@ -252,15 +261,19 @@ New question:
 
 :::
 
-::: {.column .fragment width="60%"}
+::: {.column width="60%"}
 
 <br><br>
 
+:::{.fragment}
 The pattern will **change**, so there is no history to learn from, and forecasting is not ideal.
+:::
 
 <br>
 
+:::{.fragment}
 Instead, **simulation** builds a model of the system and lets us test "what if" questions like this.
+:::
 
 :::
 
@@ -275,11 +288,15 @@ Instead, **simulation** builds a model of the system and lets us test "what if" 
 
 <br>
 
+:::{.fragment}
 **Regression / ML:** "What will happen for this case, given these features?"
+:::
 
 <br>
 
+:::{.fragment}
 **Simulation:** "What will happen if we change something?"
+:::
 
 
 
@@ -360,14 +377,17 @@ Uses Python to create three-week forecasts for A&E department admissions.
 
 Before any modelling, ask:
 
+:::{.focus-list}
 * What **decision** will the forecast support? (short-term operations, resources, long-term strategy)
 * **One** forecast or **several**? (total ED demand, or by condition or age group)
 * How **accurate** does it need to be? Will a single average do?
 * How **far ahead**, and how **often** do forecasts need to be updated?
 * How **frequent is our data**? We can't give daily forecasts from monthly data.
+:::
 
+:::{.fragment}
 **Talk to the people who need the forecasts before any analysis or modelling.**
-
+:::
 
 
 
@@ -375,13 +395,14 @@ Before any modelling, ask:
 
 How accurately we can forecast something depends on three things:
 
+:::{.focus-list}
 1. **How much data we have.** Some methods need a long history to pick up patterns such as weekly or yearly cycles.
 
 2. **How well we understand what drives it.** Can history alone explain it, or do other factors have a huge influence (e.g., a pandemic, a new service, a heatwave)?
 
 3. **Whether the forecast can change the outcome.** If people act on a forecast, they may change the thing we predicted.
-
-***Example:** A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks "wrong".*
+    * ***Example:** A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks "wrong".*
+:::
 
 
 
@@ -395,11 +416,15 @@ How accurately we can forecast something depends on three things:
 
 When forecasting, we are using **time series data:** values recorded over time.
 
+:::{.fragment}
 For example, the daily number of ambulance responses.
 
 ![Image from <https://doi.org/10.1186/s12911-023-02218-z>](images/daily_responses.jpg)
+:::
 
+:::{.fragment}
 It looks like there might be some repeating patterns in the data - and the time series methods we'll talk about today will help us to identify them. 
+:::
 
 
 

@@ -8,7 +8,8 @@
 <link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet"><meta charset="utf-8">
+<link href="slides_files/libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/focus-list-styles-1.3.0/focus-list.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <title>HSMA Session</title>
@@ -225,12 +226,20 @@
 <div class="fragment" data-fragment-index="0">
 <p>In this example:</p>
 </div>
-<div class="fragment">
+<div class="focus-list">
 <ul>
-<li>✅ We have a history of the thing we want to predict.</li>
-<li>✅ It shows patterns (trend, weekly or seasonal cycles).</li>
-<li>✅ We expect those patterns to continue.</li>
-<li>✅ We want a count over time (attendances per day).</li>
+<li><div class="fragment">
+✅ We have a history of the thing we want to predict.
+</div></li>
+<li><div class="fragment">
+✅ It shows patterns (trend, weekly or seasonal cycles).
+</div></li>
+<li><div class="fragment">
+✅ We expect those patterns to continue.
+</div></li>
+<li><div class="fragment">
+✅ We want a count over time (attendances per day).
+</div></li>
 </ul>
 </div>
 <div class="fragment">
@@ -244,11 +253,15 @@
 <div class="column" style="width:40%;">
 <p>New question:</p>
 <p><img data-src="images/which_patients.png"></p>
-</div><div class="column fragment" style="width:60%;">
+</div><div class="column" style="width:60%;">
 <p><br><br></p>
+<div class="fragment">
 <p>This is about <strong>individual patients</strong>, not a count over time.</p>
+</div>
 <p><br></p>
+<div class="fragment">
 <p><strong>Regression or machine learning</strong> learns the link between inputs (age, symptoms, observations) and an outcome (admitted or not). It then predicts the outcome for a new patient.</p>
+</div>
 </div></div>
 </section>
 <section id="understanding-drivers" class="slide level2">
@@ -257,11 +270,15 @@
 <div class="column" style="width:40%;">
 <p>New question:</p>
 <p><img data-src="images/what_driving.png"></p>
-</div><div class="column fragment" style="width:60%;">
+</div><div class="column" style="width:60%;">
 <p><br><br></p>
+<div class="fragment">
 <p>Here we use <strong>other variables</strong> to explain or predict attendances, not just past attendances.</p>
+</div>
 <p><br></p>
+<div class="fragment">
 <p>Regression estimates how much each factor matters, so the answer holds more generally, not just for the next 3 weeks.</p>
+</div>
 </div></div>
 </section>
 <section id="what-if-questions" class="slide level2">
@@ -270,20 +287,28 @@
 <div class="column" style="width:40%;">
 <p>New question:</p>
 <p><img data-src="images/what_happens.png"></p>
-</div><div class="column fragment" style="width:60%;">
+</div><div class="column" style="width:60%;">
 <p><br><br></p>
+<div class="fragment">
 <p>The pattern will <strong>change</strong>, so there is no history to learn from, and forecasting is not ideal.</p>
+</div>
 <p><br></p>
+<div class="fragment">
 <p>Instead, <strong>simulation</strong> builds a model of the system and lets us test “what if” questions like this.</p>
+</div>
 </div></div>
 </section>
 <section id="general-rule-of-thumb" class="slide level2">
 <h2>General rule of thumb</h2>
 <p><strong>Forecast:</strong> “What will happen if things carry on as they are?”</p>
 <p><br></p>
+<div class="fragment">
 <p><strong>Regression / ML:</strong> “What will happen for this case, given these features?”</p>
+</div>
 <p><br></p>
+<div class="fragment">
 <p><strong>Simulation:</strong> “What will happen if we change something?”</p>
+</div>
 </section>
 <section id="real-example-1-liverpool-university-hospitals-yu-qiao-hsma-6" class="slide level2">
 <h2><span style="font-size: 80%;">Real example 1: Liverpool University Hospitals (Yu Qiao, HSMA 6)</span></h2>
@@ -331,24 +356,50 @@
 <section id="planning-a-forecasting-project" class="slide level2">
 <h2>Planning a forecasting project</h2>
 <p>Before any modelling, ask:</p>
+<div class="focus-list">
 <ul>
-<li>What <strong>decision</strong> will the forecast support? (short-term operations, resources, long-term strategy)</li>
-<li><strong>One</strong> forecast or <strong>several</strong>? (total ED demand, or by condition or age group)</li>
-<li>How <strong>accurate</strong> does it need to be? Will a single average do?</li>
-<li>How <strong>far ahead</strong>, and how <strong>often</strong> do forecasts need to be updated?</li>
-<li>How <strong>frequent is our data</strong>? We can’t give daily forecasts from monthly data.</li>
+<li><div class="fragment">
+What <strong>decision</strong> will the forecast support? (short-term operations, resources, long-term strategy)
+</div></li>
+<li><div class="fragment">
+<strong>One</strong> forecast or <strong>several</strong>? (total ED demand, or by condition or age group)
+</div></li>
+<li><div class="fragment">
+How <strong>accurate</strong> does it need to be? Will a single average do?
+</div></li>
+<li><div class="fragment">
+How <strong>far ahead</strong>, and how <strong>often</strong> do forecasts need to be updated?
+</div></li>
+<li><div class="fragment">
+How <strong>frequent is our data</strong>? We can’t give daily forecasts from monthly data.
+</div></li>
 </ul>
+</div>
+<div class="fragment">
 <p><strong>Talk to the people who need the forecasts before any analysis or modelling.</strong></p>
+</div>
 </section>
 <section id="some-things-are-easier-to-forecast-than-others" class="slide level2">
 <h2>Some things are easier to forecast than others</h2>
 <p>How accurately we can forecast something depends on three things:</p>
+<div class="focus-list">
 <ol type="1">
-<li><p><strong>How much data we have.</strong> Some methods need a long history to pick up patterns such as weekly or yearly cycles.</p></li>
-<li><p><strong>How well we understand what drives it.</strong> Can history alone explain it, or do other factors have a huge influence (e.g., a pandemic, a new service, a heatwave)?</p></li>
-<li><p><strong>Whether the forecast can change the outcome.</strong> If people act on a forecast, they may change the thing we predicted.</p></li>
+<li><div class="fragment" data-marker="1.">
+<p><strong>How much data we have.</strong> Some methods need a long history to pick up patterns such as weekly or yearly cycles.</p>
+</div></li>
+<li><div class="fragment" data-marker="2.">
+<p><strong>How well we understand what drives it.</strong> Can history alone explain it, or do other factors have a huge influence (e.g., a pandemic, a new service, a heatwave)?</p>
+</div></li>
+<li><div class="fragment" data-marker="3.">
+<p><strong>Whether the forecast can change the outcome.</strong> If people act on a forecast, they may change the thing we predicted.</p>
+</div>
+<ul>
+<li><div class="fragment">
+<em><strong>Example:</strong> A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks “wrong”.</em>
+</div></li>
+</ul></li>
 </ol>
-<p><em><strong>Example:</strong> A forecast warns of a severe flu season, so more people get vaccinated and take precautions. Cases come in below the forecast. The forecast was useful, but it looks “wrong”.</em></p>
+</div>
 </section></section>
 <section>
 <section id="time-series" class="title-slide slide level1 center">
@@ -358,6 +409,7 @@
 <section id="time-series-data" class="slide level2">
 <h2>Time series data</h2>
 <p>When forecasting, we are using <strong>time series data:</strong> values recorded over time.</p>
+<div class="fragment">
 <p>For example, the daily number of ambulance responses.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -365,7 +417,10 @@
 <figcaption>Image from <a href="https://doi.org/10.1186/s12911-023-02218-z" class="uri">https://doi.org/10.1186/s12911-023-02218-z</a></figcaption>
 </figure>
 </div>
+</div>
+<div class="fragment">
 <p>It looks like there might be some repeating patterns in the data - and the time series methods we’ll talk about today will help us to identify them.</p>
+</div>
 </section>
 <section id="trend" class="slide level2">
 <h2>Trend</h2>
