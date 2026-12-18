@@ -3,7 +3,7 @@
 ## Summary
 
 | Criteria | Prophet | statsmodels |
-| - | - |
+| - | - | - |
 | Active maintenance | ⚠️ | ✅ |
 | Baseline models | ❌ | ❌ |
 | Model range | ❌ | ✅ |
@@ -13,9 +13,8 @@
 | Plotting | ✅ | ❌ |
 | Exogenous regressors | ✅ | ✅ |
 | Hierarchical forecasting | ❌ | ❌ |
-| Documentation | ✅ | ✅ |
 
-**Note:** A package may offer cross-validation, prediction intervals, plotting and evaluation for its own model/s. That is useful, but if it doesn't contain all the models needed (e.g., if it doesn't include baseline models), then you'll probably end up coding the cross-validation, plotting and evaluation yourself, so you have a consistent approach across all models. Therefore, it is useful to identify a package that has all the supported features and a wide range of models, including baseline models.
+**Note:** A package may offer cross-validation, prediction intervals, plotting and evaluation for its own model/s. That is useful, but if it doesn't contain all the models needed (e.g., if it doesn't include baseline models), then you'll probably end up coding the cross-validation, plotting and evaluation yourself, so you have a consistent approach across all models. Therefore, it is useful to identify a package that has **all the supported features and a wide range of models, including baseline models**.
 
 ## Prophet
 
@@ -29,7 +28,7 @@
 
 **Model range:** ❌ Just one model.
 
-**Evaluation:** ⚠️ `prophet.diagnostics.performance_metrics` has MSE, RMSE, MAE, MAPE, MDAPE, SMAPE and coverage. [[source](https://meta.github.io/prophet/docs/diagnostics.html)] Does not have MASE, Winkler score.
+**Evaluation:** ⚠️ `prophet.diagnostics.performance_metrics` has MSE, RMSE, MAE, MAPE, MDAPE, SMAPE and coverage. [[source](https://meta.github.io/prophet/docs/diagnostics.html)] Does not have MASE, Winkler score - though does allow to `register_performance_metric`.
 
 **Cross-validation:** ✅ `prophet.diagnostics.cross_validation` [[source](https://meta.github.io/prophet/docs/diagnostics.html)]
 
@@ -40,8 +39,6 @@
 **Exogenous regressors:** ✅
 
 **Hierarchical forecasting:** ❌
-
-**Documentation:** ✅
 
 ## statsmodels.tsa
 
@@ -69,111 +66,108 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 
 **Hierarchical forecasting:** ❌
 
-**Documentation:** ✅
-
 ## pmdarima
 
-**Code:**
+**Code:** <https://github.com/alkaline-ml/pmdarima>
 
-**Documentation:**
+**Documentation:** <https://alkaline-ml.com/pmdarima/>
 
-**Active maintenance:**
+**Active maintenance:** ⚠️ Last release November 2025.
 
-**Baseline models:** 
+**Baseline models:** ❌
 
-**Model range:**
+**Model range:** ❌ Just ARIMA models - auto ARIMA, ARIMA and seasonal variants.
 
-**Evaluation:**
+**Evaluation:** ⚠️ Uses metrics from sci-kit learn, plus adds sMAPE. Doesn't have Winkler score.
 
-**Cross-validation:**
+**Cross-validation:** ✅
 
-**Prediction intervals:**
+**Prediction intervals:** ✅
 
-**Plotting:**
+**Plotting:** ❌ Docs just directly plot using matplotlib.
 
-**Exogenous regressors:**
+**Exogenous regressors:** ✅
 
-**Hierarchical forecasting:**
-
-**Documentation:**
+**Hierarchical forecasting:** ❌
 
 ## Nixtla
 
-**Code:**
+**Code:** Consists of several packages:
 
-**Documentation:**
+* StatsForecast - <https://github.com/Nixtla/statsforecast>
+* MLForecast - <https://github.com/Nixtla/mlforecast>
+* NeuralForecast - <https://github.com/Nixtla/neuralforecast>
+* HierarchicalForecast - <https://github.com/Nixtla/hierarchicalforecast>
+* UtilsForecast - <https://github.com/Nixtla/utilsforecast>
+* ConformalForecast - <https://github.com/Nixtla/conformalforecast>
 
-**Active maintenance:**
+**Documentation:** <https://nixtlaverse.nixtla.io/>
 
-**Baseline models:** 
+**Active maintenance:** ✅
 
-**Model range:**
+**Baseline models:** ✅
 
-**Evaluation:**
+**Model range:** ✅ Very wide range, including statistical, machine learning and neural. Wrappers for sklearn models.
 
-**Cross-validation:**
+**Evaluation:** ✅ Comprehensive.
 
-**Prediction intervals:**
+**Cross-validation:** ✅
 
-**Plotting:**
+**Prediction intervals:** ✅ Native and conformal.
 
-**Exogenous regressors:**
+**Plotting:** ⚠️ Basic plots.
 
-**Hierarchical forecasting:**
+**Exogenous regressors:** ✅
 
-**Documentation:**
+**Hierarchical forecasting:** ✅
 
 ## sktime
 
-**Code:**
+**Code:** <https://github.com/sktime/sktime>
 
-**Documentation:**
+**Documentation:** <https://www.sktime.net/>
 
-**Active maintenance:**
+**Active maintenance:** ✅
 
-**Baseline models:** 
+**Baseline models:** ✅
 
-**Model range:**
+**Model range:** ✅ Very wide range, including statistical, machine learning and deep learning.
 
-**Evaluation:**
+**Evaluation:** ⚠️ Has wide range of metrics, but doesn't have Winkler score.
 
-**Cross-validation:**
+**Cross-validation:** ✅
 
-**Prediction intervals:**
+**Prediction intervals:** ✅
 
-**Plotting:**
+**Plotting:** ⚠️ Basic matplotlib plot of time series, pass in list of arrays to do prediction and intervals.
 
-**Exogenous regressors:**
+**Exogenous regressors:** ✅
 
-**Hierarchical forecasting:**
-
-**Documentation:**
+**Hierarchical forecasting:** ✅
 
 ## darts
 
-**Code:**
+**Code:** <https://github.com/unit8co/darts>
 
-**Documentation:**
+**Documentation:** <https://unit8co.github.io/darts/>
 
-**Active maintenance:**
+**Active maintenance:** ✅
 
-**Baseline models:** 
+**Baseline models:** ✅
 
-**Model range:**
+**Model range:** ✅ Wide range of statistical models, ML models and deep learning models. Wrappers for StatsForecast models.
 
-**Evaluation:**
+**Evaluation:** ✅ Comprehensive.
 
-**Cross-validation:**
+**Cross-validation:** ✅ Use `historical_forecasts` with `stride`.
 
-**Prediction intervals:**
+**Prediction intervals:** ✅ Native and conformal.
 
-**Plotting:**
+**Plotting:** ❌ Docs just directly plot using matplotlib.
 
-**Exogenous regressors:**
+**Exogenous regressors:** ✅
 
-**Hierarchical forecasting:**
-
-**Documentation:**
+**Hierarchical forecasting:** ✅
 
 ## Kats
 
@@ -199,8 +193,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 
 **Hierarchical forecasting:**
 
-**Documentation:**
-
 ## Orbit
 
 **Code:**
@@ -224,8 +216,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 **Exogenous regressors:**
 
 **Hierarchical forecasting:**
-
-**Documentation:**
 
 ## Merlion
 
@@ -251,8 +241,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 
 **Hierarchical forecasting:**
 
-**Documentation:**
-
 ## NeuralProphet
 
 **Code:**
@@ -276,8 +264,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 **Exogenous regressors:**
 
 **Hierarchical forecasting:**
-
-**Documentation:**
 
 ## TimesFM
 
@@ -303,8 +289,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 
 **Hierarchical forecasting:**
 
-**Documentation:**
-
 ## GluonTS
 
 **Code:**
@@ -329,8 +313,6 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 
 **Hierarchical forecasting:**
 
-**Documentation:**
-
 ## PyTorch Forecasting
 
 **Code:**
@@ -354,5 +336,3 @@ The statsmodels module `tsa` contains classes and functions for time series anal
 **Exogenous regressors:**
 
 **Hierarchical forecasting:**
-
-**Documentation:**
